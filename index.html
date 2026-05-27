@@ -2,287 +2,224 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Awais Cyber | Eid Gift</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak | Professional Wishing Portal</title>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --secondary: #0077ff;
+            --dark-bg: #0a0a0c;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: var(--dark-bg);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        /* Glassmorphism UI */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 30px;
+            width: 90%; max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .logo-img {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .eid-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none; color: #000;
+            padding: 14px 30px; border-radius: 50px;
+            font-weight: bold; cursor: pointer;
+            width: 100%; font-size: 1.1rem;
+            transition: 0.3s; margin-top: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px; text-align: left;
+        }
+
+        .input-group label { font-size: 0.8rem; color: #aaa; margin-left: 10px; }
+
+        input {
+            width: 100%; padding: 12px 15px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333; border-radius: 12px;
+            color: #fff; outline: none; box-sizing: border-box;
+        }
+
+        /* Fixed Watermark */
+        .watermark {
+            position: fixed; bottom: 15px; width: 100%;
+            text-align: center; font-size: 0.75rem; color: #555;
+            z-index: 10;
+        }
+        .watermark a { color: var(--primary); text-decoration: none; }
+
+        .hidden { display: none; }
+
+        #youtube-audio { position: absolute; width: 0; height: 0; opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="youtube-audio">
+        <iframe id="player" src="https://www.youtube.com/embed/SoERyPzSD3w?enablejsapi=1&mute=1" allow="autoplay"></iframe>
+    </div>
+
+    <div id="view-screen" class="glass-card hidden">
+        <img id="display-logo" class="logo-img" src="https://cdn-icons-png.flaticon.com/512/2913/2913501.png">
+        <h1 id="display-web-name" class="eid-title">Eid Mubarak</h1>
+        <p id="display-greeting" style="color: #ccc; line-height: 1.6;"></p>
+        
+        <div style="margin: 20px 0;">
+            <a id="user-whatsapp" href="#" target="_blank" style="text-decoration: none; color: var(--primary); font-weight: bold; border: 1px solid var(--primary); padding: 8px 20px; border-radius: 20px;">
+                Contact via WhatsApp
+            </a>
+        </div>
+
+        <div id="footer-text" style="font-size: 0.85rem; color: #777; margin-top: 30px;"></div>
+        
+        <button class="btn-main" onclick="location.href='/'" style="background: transparent; border: 1px solid #444; color: #fff; font-size: 0.9rem;">
+            Create Your Own Website
+        </button>
+    </div>
+
+    <div id="reg-screen" class="glass-card">
+        <h2 style="margin-top: 0;">Create Your Portal</h2>
+        <p style="font-size: 0.9rem; color: #888;">Professional Eid Wishing Website banayein</p>
+        
+        <div class="input-group">
+            <label>Website Name</label>
+            <input type="text" id="reg-webname" placeholder="e.g. Awais Technical Eid">
+        </div>
+        <div class="input-group">
+            <label>Your Name</label>
+            <input type="text" id="reg-name" placeholder="Apna Naam Likhein">
+        </div>
+        <div class="input-group">
+            <label>WhatsApp Number</label>
+            <input type="number" id="reg-phone" placeholder="923xxxxxxxxx">
+        </div>
+        <div class="input-group">
+            <label>Logo Image URL (Optional)</label>
+            <input type="text" id="reg-logo" placeholder="https://image-link.png">
+        </div>
+
+        <button class="btn-main" onclick="saveToFirebase()">Create & Launch 🚀</button>
+    </div>
+
+    <div id="intro-screen" class="glass-card hidden">
+        <div class="eid-title">🌙 EID SPECIAL</div>
+        <p>You have a special message!</p>
+        <button class="btn-main" onclick="openWish()">TAP TO OPEN</button>
+    </div>
+
+    <div class="watermark">
+        Powered by <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922">Captain Tech Channel</a>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB5iJMndruSC7NSJwDh6QYwFwncA3kGBrk",
+            authDomain: "awais-eid-mubarak.firebaseapp.com",
+            projectId: "awais-eid-mubarak",
+            storageBucket: "awais-eid-mubarak.firebasestorage.app",
+            messagingSenderId: "886087583748",
+            appId: "1:886087583748:web:5a79acdae9b26f88914d51"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const wishId = urlParams.get('id');
+
+        // Logic: Check if link is a created wish
+        if(wishId) {
+            document.getElementById('reg-screen').classList.add('hidden');
+            document.getElementById('intro-screen').classList.remove('hidden');
+            loadWishData(wishId);
+        }
+
+        async function loadWishData(id) {
+            const doc = await db.collection("wishes").doc(id).get();
+            if (doc.exists) {
+                const data = doc.data();
+                document.getElementById('display-web-name').innerText = data.webName;
+                document.getElementById('display-greeting').innerText = `Special Eid Greeting from ${data.userName}! May this day bring unlimited blessings to you and your family.`;
+                document.getElementById('display-logo').src = data.logo || 'https://cdn-icons-png.flaticon.com/512/2913/2913501.png';
+                document.getElementById('user-whatsapp').href = `https://wa.me/${data.phone}`;
+                document.getElementById('footer-text').innerText = `© 2026 Developed by ${data.userName} | Stay Blessed`;
             }
         }
+
+        function openWish() {
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('view-screen').classList.remove('hidden');
+            
+            // Play Audio
+            var iframe = document.getElementById('player');
+            iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        }
+
+        async function saveToFirebase() {
+            const webName = document.getElementById('reg-webname').value;
+            const userName = document.getElementById('reg-name').value;
+            const phone = document.getElementById('reg-phone').value;
+            const logo = document.getElementById('reg-logo').value;
+
+            if(!webName || !userName || !phone) {
+                alert("Please fill important fields!");
+                return;
+            }
+
+            const docRef = await db.collection("wishes").add({
+                webName, userName, phone, logo,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            const shareUrl = window.location.href.split('?')[0] + "?id=" + docRef.id;
+            
+            // Show share option
+            document.body.innerHTML = `
+                <div class="glass-card">
+                    <h2 style="color:var(--primary)">Website Created! 🚀</h2>
+                    <p>Apka personal link tayyar hai. Isse copy karke share karein:</p>
+                    <input type="text" value="${shareUrl}" readonly style="width:100%; padding:10px; background:#000; color:var(--primary); border:1px solid #333; text-align:center;">
+                    <button class="btn-main" onclick="location.reload()">Create Another</button>
+                </div>
+                <div class="watermark">Powered by <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922">Captain Tech Channel</a></div>
+            `;
+        }
     </script>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; background: #0a0f1e; color: white; }
-        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
-        .main-wrapper { position: relative; z-index: 10; min-height: 100vh; backdrop-filter: blur(6px); background: rgba(0,0,0,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
-        .open-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #1e2a2e, #000000); z-index: 200; display: flex; justify-content: center; align-items: center; flex-direction: column; cursor: pointer; transition: opacity 1s ease; }
-        .open-screen h1 { font-size: 4.5rem; color: #ffd966; text-shadow: 0 0 25px #ff9900; animation: pulseGlow 1.5s infinite; }
-        @keyframes pulseGlow { 0% { text-shadow: 0 0 5px gold; opacity: 0.8; } 100% { text-shadow: 0 0 35px #ffaa33; opacity: 1; } }
-        .eid-card { max-width: 700px; width: 90%; background: rgba(0,0,0,0.65); backdrop-filter: blur(12px); border-radius: 50px; padding: 40px 25px; border: 1px solid rgba(255,215,0,0.5); margin: 30px auto; }
-        h1 { font-size: 3rem; background: linear-gradient(135deg, #FFD966, #FFB347); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: 'Amiri', serif; }
-        .btn-primary { background: linear-gradient(45deg, #ffb347, #ff8c00); border: none; padding: 14px 32px; font-size: 1.2rem; font-weight: bold; border-radius: 60px; cursor: pointer; margin: 15px 10px; transition: 0.2s; }
-        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,140,0,0.8); }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 300; justify-content: center; align-items: center; }
-        .modal-content { background: #1e1e2a; padding: 30px; border-radius: 40px; width: 90%; max-width: 450px; text-align: center; border: 2px solid gold; }
-        .modal-content input { width: 100%; padding: 12px; margin: 20px 0; border-radius: 50px; border: none; font-size: 1rem; text-align: center; }
-        .footer { margin-top: 40px; padding: 20px; font-size: 0.8rem; color: #ffdd99; text-align: center; }
-        .whatsapp-float { position: fixed; bottom: 20px; left: 20px; background: #25D366; padding: 12px; border-radius: 50%; z-index: 50; cursor: pointer; box-shadow: 0 0 10px #25D366; }
-        .live-url-box { background: rgba(0,0,0,0.8); padding: 15px; border-radius: 50px; margin-top: 20px; word-break: break-all; border: 1px solid gold; }
-        .copy-btn { background: gold; border: none; padding: 8px 20px; border-radius: 30px; margin-top: 10px; cursor: pointer; font-weight: bold; }
-        .brand-name { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; margin-bottom: 10px; }
-        .brand-name span { color: #ffaa33; }
-        .gift-text { font-size: 0.9rem; opacity: 0.9; }
-    </style>
-</head>
-<body>
-
-<div id="canvas-container"></div>
-
-<div class="open-screen" id="openScreen">
-    <h1>✦ OPEN ✦</h1>
-    <p><i class="fas fa-gift"></i> Gift | Eid UL Adha</p>
-</div>
-
-<div class="main-wrapper" id="mainContent" style="display: none;">
-    <div class="eid-card">
-        <div class="brand-name">🌙 <span>Awais Cyber</span> 🌙</div>
-        <div class="eid-icon">☪️</div>
-        <h1>EID UL AZHA Mubarak ✨</h1>
-        <div style="margin: 20px 0; line-height: 1.6;">
-            Assalamu Alaikum! 🌙<br>
-            Is Qurbani ke Eid par Allah aapki zindagi mein khushiyan, sehat aur kamiyabi ata farmaye.<br>
-            <strong>May this Eid bring endless blessings to you & your family.</strong>
-        </div>
-        <button class="btn-primary" id="playNaatBtn"><i class="fas fa-headphones"></i> Play Naat Shareef</button>
-        <button class="btn-primary" id="createSiteBtn" style="background: #ff6600;"><i class="fas fa-globe"></i> Create Your Own Website</button>
-        <p style="margin-top: 20px; font-size: 0.8rem;">⭐ Gifting from Awais Cyber Gang ⭐</p>
-    </div>
-    <div class="footer">
-        <i class="fab fa-whatsapp"></i> Join: <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922" target="_blank">Awais Cyber Gang</a><br>
-        @2026 Eid Gift by Awais Cyber Gang | Create Your Own Eid Website
-    </div>
-</div>
-
-<div class="whatsapp-float" onclick="window.open('https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922','_blank')">
-    <i class="fab fa-whatsapp" style="font-size: 28px; color: white;"></i>
-</div>
-
-<div id="userModal" class="modal">
-    <div class="modal-content">
-        <h3 style="color: gold;">✨ Create Your Own Eid Website ✨</h3>
-        <p>Gifting from <strong>Awais Cyber Gang</strong></p>
-        <input type="text" id="userName" placeholder="Enter Your Name" autocomplete="off">
-        <button id="generateLiveBtn" class="btn-primary" style="background: gold; color: black;">🚀 Get My Live URL</button>
-        <div id="liveUrlContainer" style="display: none; margin-top: 20px;">
-            <div class="live-url-box">
-                <i class="fas fa-link" style="color: gold;"></i> <strong>Aapka Personal Website URL:</strong><br>
-                <span id="liveUrlDisplay" style="color: #ffcc66; font-size: 13px;"></span>
-                <br><button class="copy-btn" onclick="copyLiveUrl()"><i class="fas fa-copy"></i> Copy URL</button>
-            </div>
-            <p style="font-size: 11px; margin-top: 10px;">✅ Yeh URL kisi ko bhi send karo! Wo open karega toh uski personal Eid website dikhegi</p>
-        </div>
-        <button id="closeModalBtn" style="margin-top: 15px; background: transparent; color: white; border: 1px solid gold; padding: 8px 20px; border-radius: 30px; cursor: pointer;">Close</button>
-    </div>
-</div>
-
-<script type="module">
-    import * as THREE from 'three';
-    const container = document.getElementById('canvas-container');
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030712);
-    scene.fog = new THREE.FogExp2(0x030712, 0.012);
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 1.5, 12);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    container.appendChild(renderer.domElement);
-    const ambient = new THREE.AmbientLight(0x332211);
-    scene.add(ambient);
-    const mainLight = new THREE.PointLight(0xffaa55, 0.9);
-    mainLight.position.set(4, 5, 4);
-    scene.add(mainLight);
-    const moonGeo = new THREE.SphereGeometry(1.1, 128, 128);
-    const moonMat = new THREE.MeshStandardMaterial({ color: 0xffcc88, emissive: 0x442200 });
-    const moon = new THREE.Mesh(moonGeo, moonMat);
-    scene.add(moon);
-    const ringGeo = new THREE.TorusGeometry(1.6, 0.08, 128, 200);
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0xffaa44 });
-    const ring = new THREE.Mesh(ringGeo, ringMat);
-    scene.add(ring);
-    const starCount = 1800;
-    const starGeo = new THREE.BufferGeometry();
-    const starPositions = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-        starPositions[i*3] = (Math.random() - 0.5) * 200;
-        starPositions[i*3+1] = (Math.random() - 0.5) * 80;
-        starPositions[i*3+2] = (Math.random() - 0.5) * 80 - 30;
-    }
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffdd99, size: 0.1 }));
-    scene.add(stars);
-    let time = 0;
-    function animate3D() {
-        requestAnimationFrame(animate3D);
-        time += 0.012;
-        moon.rotation.y = time * 0.2;
-        ring.rotation.x = time * 0.5;
-        ring.rotation.z = time * 0.3;
-        stars.rotation.y = time * 0.03;
-        camera.position.x += (0 - camera.position.x) * 0.04;
-        camera.lookAt(0, 0.5, 0);
-        renderer.render(scene, camera);
-    }
-    animate3D();
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-</script>
-
-<script>
-    const openScreenDiv = document.getElementById('openScreen');
-    const mainContentDiv = document.getElementById('mainContent');
-    const naatBtn = document.getElementById('playNaatBtn');
-    const createBtn = document.getElementById('createSiteBtn');
-    const modal = document.getElementById('userModal');
-    const closeModal = document.getElementById('closeModalBtn');
-    const generateLiveBtn = document.getElementById('generateLiveBtn');
-    const liveUrlContainer = document.getElementById('liveUrlContainer');
-    const liveUrlDisplay = document.getElementById('liveUrlDisplay');
-    const naatURL = "https://youtu.be/SoERyPzSD3w?si=o6gILYuFse1SLVAu";
-
-    openScreenDiv.addEventListener('click', () => {
-        openScreenDiv.style.opacity = '0';
-        setTimeout(() => {
-            openScreenDiv.style.display = 'none';
-            mainContentDiv.style.display = 'flex';
-            mainContentDiv.style.flexDirection = 'column';
-        }, 800);
-        window.open(naatURL, '_blank');
-    });
-
-    naatBtn.addEventListener('click', () => window.open(naatURL, '_blank'));
-    createBtn.addEventListener('click', () => modal.style.display = 'flex');
-    closeModal.addEventListener('click', () => modal.style.display = 'none');
-
-    window.copyLiveUrl = function() {
-        const url = liveUrlDisplay.innerText;
-        navigator.clipboard.writeText(url);
-        alert("✅ URL Copy Ho Gaya! Ab ye kisi ko bhi send kar sakte ho.");
-    };
-
-    generateLiveBtn.addEventListener('click', () => {
-        const userName = document.getElementById('userName').value.trim();
-        if(userName === "") {
-            alert("Apna naam likho!");
-            return;
-        }
-
-        const uniqueId = userName.toLowerCase().replace(/\s/g, '_') + "_" + Date.now();
-        
-        const userSiteHTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eid Mubarak - ${userName}</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            margin: 0;
-            background: linear-gradient(145deg, #0a2f2a, #031010);
-            font-family: 'Poppins', sans-serif;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-            padding: 20px;
-        }
-        .card {
-            background: rgba(0,0,0,0.75);
-            backdrop-filter: blur(20px);
-            border-radius: 60px;
-            padding: 40px 25px;
-            width: 90%;
-            max-width: 550px;
-            border: 1px solid gold;
-            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
-        }
-        h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, #ffdd99, #ffaa33);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .btn {
-            background: #ffaa33;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 40px;
-            font-weight: bold;
-            margin-top: 20px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .footer { margin-top: 30px; font-size: 11px; }
-        a { color: #ffcc66; text-decoration: none; }
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: #25D366;
-            padding: 10px 15px;
-            border-radius: 50px;
-            font-size: 14px;
-        }
-        .brand { font-size: 0.8rem; margin-bottom: 10px; color: #ffaa66; }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <div class="brand"><i class="fas fa-crown"></i> Awais Cyber Gang</div>
-        <i class="fas fa-moon" style="font-size: 3rem; color: gold;"></i>
-        <h1>Eid UL Azha Mubarak</h1>
-        <h2 style="color: #ffdd99;">🌙 ${userName} 🌙</h2>
-        <p style="margin: 20px 0; line-height: 1.6;">
-            🤲 Allah aapki duaon ko qubool farmaye,<br>
-            ghar mein barkat aur dil mein sukoon de.<br>
-            Aap aur aapka family khush rahe. Ameen!
-        </p>
-        <i class="fas fa-heart" style="color: red;"></i> Eid Mubarak! <i class="fas fa-heart" style="color: red;"></i>
-        <div>
-            <button class="btn" onclick="window.open('https://youtu.be/SoERyPzSD3w?si=o6gILYuFse1SLVAu','_blank')">
-                <i class="fas fa-music"></i> Play Naat Shareef
-            </button>
-        </div>
-        <div class="footer">
-            <i class="fab fa-whatsapp"></i> Join Our Channel: 
-            <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922" target="_blank">Awais Cyber Gang</a><br>
-            ✨ Gift for ${userName} | @2026 Eid Gift by Awais Cyber Gang
-        </div>
-    </div>
-    <div class="whatsapp-btn" onclick="window.open('https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922','_blank')">
-        <i class="fab fa-whatsapp"></i> Join Channel
-    </div>
 </body>
-</html>`;
-
-        const encodedHTML = btoa(unescape(encodeURIComponent(userSiteHTML)));
-        const liveUrl = `https://htmlpreview.github.io/?data:text/html;base64,${encodedHTML}`;
-        
-        liveUrlDisplay.innerHTML = `<a href="${liveUrl}" target="_blank" style="color: #ffcc66;">🔗 ${liveUrl.substring(0, 70)}...</a>`;
-        liveUrlContainer.style.display = 'block';
-        
-        alert(`✅ ${userName}! Aapka personal website tayar hai.\n\n🔗 URL copy kar lo aur kisi ko bhi send karo!`);
-    });
-</script>
-</body>
-          </html>
+</html>
