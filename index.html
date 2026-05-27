@@ -3,150 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Eid Mubarak | Powered by Awais Cyber</title>
+    <title>Islamic Eid Portal | Awais Cyber</title>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --gold: #ffdf00;
-            --deep-green: #062b1a;
-            --accent: #00ffcc;
-            --glow: 0 0 20px rgba(255, 223, 0, 0.5);
+            --gold: #d4af37;
+            --deep-emerald: #022b1d;
+            --light-emerald: #054d35;
+            --white: #ffffff;
         }
 
         body {
             margin: 0; padding: 0;
-            background: radial-gradient(circle at center, #0a3d2e 0%, #051a12 100%);
-            color: #fff; font-family: 'Poppins', sans-serif;
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; overflow: hidden;
+            background: var(--deep-emerald);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Particle Stars Effect */
-        #particles {
+        /* Animated Islamic Background */
+        .bg-pattern {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            background: url('https://www.transparenttextures.com/patterns/islamic-art.png');
+            opacity: 0.1; z-index: -1;
         }
 
-        .main-container {
-            width: 90%; max-width: 450px;
-            text-align: center; position: relative; z-index: 2;
-            padding: 30px; border-radius: 30px;
-            background: rgba(6, 43, 26, 0.7);
-            border: 2px solid var(--gold);
+        .scroll-container {
+            display: flex; flex-direction: column; align-items: center; width: 100%;
+        }
+
+        section {
+            min-height: 80vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 40px 20px; box-sizing: border-box;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
-            box-shadow: 0 0 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,223,0,0.1);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px; width: 90%; max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .moon-icon {
-            font-size: 80px; margin-bottom: 10px;
-            filter: drop-shadow(var(--glow));
-            animation: float 3s ease-in-out infinite;
+        .arabic-text { font-family: 'Amiri', serif; font-size: 2.5rem; color: var(--gold); margin-bottom: 10px; }
+        .gold-title { color: var(--gold); font-weight: 800; font-size: 1.8rem; text-transform: uppercase; }
+
+        /* Floating Items */
+        .lantern { width: 60px; animation: swing 3s ease-in-out infinite; }
+        @keyframes swing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728);
+            border: none; color: #000; padding: 15px 40px;
+            border-radius: 50px; font-weight: bold; cursor: pointer;
+            width: 100%; font-size: 1.1rem; margin-top: 20px;
+            box-shadow: 0 0 15px var(--gold);
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+        input, select {
+            width: 100%; padding: 12px; margin: 10px 0;
+            background: rgba(0,0,0,0.3); border: 1px solid var(--gold);
+            border-radius: 10px; color: #fff;
         }
 
-        .eid-text {
-            font-size: 2.8rem; font-weight: 900;
-            color: var(--gold); text-transform: uppercase;
-            letter-spacing: 2px; margin: 10px 0;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-        }
-
-        .input-box {
-            width: 100%; padding: 15px; margin-top: 15px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--gold); border-radius: 15px;
-            color: #fff; text-align: center; outline: none;
-        }
-
-        .btn-heavy {
-            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            color: #000; padding: 15px 30px; border: none;
-            border-radius: 50px; font-weight: bold; width: 100%;
-            margin-top: 20px; cursor: pointer; font-size: 1.1rem;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            transition: 0.3s;
-        }
-
-        .btn-heavy:hover { transform: scale(1.03); filter: brightness(1.2); }
-
-        .whatsapp-btn {
-            display: inline-block; margin-top: 15px;
-            color: var(--accent); text-decoration: none;
-            font-weight: bold; border-bottom: 2px dashed var(--accent);
-        }
-
-        /* Footer / Watermark */
-        .footer-watermark {
-            position: fixed; bottom: 20px; font-size: 12px;
-            color: rgba(255,255,255,0.4); text-align: center; width: 100%;
-        }
-        .footer-watermark a { color: var(--gold); text-decoration: none; font-weight: bold; }
+        .gallery-img { width: 100%; border-radius: 15px; margin: 10px 0; border: 1px solid var(--gold); }
 
         .hidden { display: none; }
-
-        /* Animation for Name Display */
-        .name-highlight {
-            color: var(--accent); font-size: 1.5rem; font-weight: bold;
-            display: block; margin-top: 10px;
+        
+        .footer-cyber {
+            padding: 40px; text-align: center; background: #000; width: 100%;
         }
+        .footer-cyber a { color: var(--gold); text-decoration: none; font-weight: bold; }
 
-        #youtube-player { position: absolute; top: -100px; opacity: 0; }
+        #audio-engine { position: absolute; top: -100px; opacity: 0; }
     </style>
 </head>
 <body>
 
-    <div id="particles"></div>
-    <div id="youtube-player">
-        <iframe id="audio-engine" src="https://www.youtube.com/embed/SoERyPzSD3w?enablejsapi=1&mute=1" allow="autoplay"></iframe>
+    <div class="bg-pattern"></div>
+    <div id="audio-engine">
+        <iframe id="player" src="https://www.youtube.com/embed/SoERyPzSD3w?enablejsapi=1&mute=1" allow="autoplay"></iframe>
     </div>
 
-    <div id="intro-screen" class="main-container animate__animated animate__zoomIn">
-        <div class="moon-icon">🌙</div>
-        <div class="eid-text">Eid Mubarak</div>
-        <p id="who-sent-text" style="color: #eee;"></p>
-        <button class="btn-heavy" onclick="openMagic()">CLICK TO OPEN GIFT 🎁</button>
+    <div id="reg-screen" class="scroll-container">
+        <section>
+            <img src="https://cdn-icons-png.flaticon.com/512/2271/2271068.png" class="lantern">
+            <h1 class="gold-title">Eid Library Creator</h1>
+            <div class="card">
+                <input type="text" id="reg-webname" placeholder="Website Name (e.g. Awais Cyber Portal)">
+                <input type="text" id="reg-name" placeholder="Your Name">
+                <input type="number" id="reg-phone" placeholder="WhatsApp (923xxxxxxxxx)">
+                <p style="font-size: 0.8rem; color: var(--gold);">Upload Logo or Paste Link:</p>
+                <input type="file" id="reg-file" accept="image/*">
+                <input type="text" id="reg-logo-url" placeholder="Or Image URL">
+                <button class="btn-gold" onclick="handleCreate()">CREATE HEAVY PORTAL 🚀</button>
+            </div>
+        </section>
     </div>
 
-    <div id="view-screen" class="main-container hidden animate__animated animate__fadeIn">
-        <img id="user-logo" src="https://cdn-icons-png.flaticon.com/512/2913/2913501.png" style="width: 80px; border-radius: 50%; border: 2px solid var(--gold);">
-        <h1 id="user-site-name" class="eid-text" style="font-size: 1.8rem;"></h1>
-        
-        <div style="padding: 20px; background: rgba(0,0,0,0.2); border-radius: 15px;">
-             <p style="font-size: 1.1rem; line-height: 1.5;">Assalamu Alaikum! <br> 
-             Is Qurbani ki Eid par Allah aapki zindagi mein khushiyan, sehat aur kamiyabi ata farmaye.</p>
-             <span id="sender-display-name" class="name-highlight"></span>
+    <div id="view-screen" class="scroll-container hidden">
+        <section class="animate__animated animate__fadeIn">
+            <div class="arabic-text">عيد مبارك</div>
+            <img id="user-logo" src="" style="width: 120px; height:120px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover;">
+            <h1 id="display-webname" class="gold-title"></h1>
+            <p>A Special Gift From <strong id="display-sender" style="color:var(--gold)"></strong></p>
+            <button class="btn-gold" style="width:auto;" onclick="startExperience()">OPEN EID MESSAGE 🎁</button>
+        </section>
+
+        <section class="animate__animated animate__fadeIn">
+            <h2 class="gold-title">Special Dua for You</h2>
+            <div class="card">
+                <p style="font-style: italic; line-height: 1.8;">
+                    "Allah aapki aur aapke ehl-e-khana ki har jaiz dua qabool farmaye. Is Qurbani ki Eid par aapke rizq mein barkat aur ghar mein sukoon ata farmaye."
+                </p>
+                <div class="arabic-text" style="font-size: 1.5rem;">آمين يا رب العالمين</div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="gold-title">Eid Visuals</h2>
+            <div style="width: 90%; max-width: 500px;">
+                <img src="https://images.unsplash.com/photo-1564121211835-e88c852648ab?auto=format&fit=crop&w=500" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1590076215667-875d4ef2d978?auto=format&fit=crop&w=500" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1551493653-53d9229e6126?auto=format&fit=crop&w=500" class="gallery-img">
+            </div>
+        </section>
+
+        <section>
+            <h2 class="gold-title">Sunnah of Eid-ul-Adha</h2>
+            <div class="card" style="text-align: left; font-size: 0.9rem;">
+                <ul>
+                    <li>Ghusl karna aur saaf kapde pehnna.</li>
+                    <li>Eid ki namaz se pehle kuch na khana.</li>
+                    <li>Raste badal kar Eid-gah jana.</li>
+                    <li>Takbeerat-e-Tashreeq buland awaz mein parhna.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <div class="card">
+                <h3>Contact Creator</h3>
+                <p>Agar aapko ye gift pasand aaya to batayein!</p>
+                <a id="wa-link" href="#" class="btn-gold" style="text-decoration: none; display: block;">SAY MUBARAK ON WHATSAPP</a>
+            </div>
+        </section>
+
+        <div class="footer-cyber">
+            <p>Designed for Excellence</p>
+            <h2 style="color: var(--gold);">Awais Cyber Channel</h2>
+            <p><a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922">Join for More Magic</a></p>
         </div>
-
-        <a id="user-wa-link" href="#" class="whatsapp-btn">Contact on WhatsApp</a>
-        
-        <button class="btn-heavy" style="margin-top:30px; font-size: 0.9rem;" onclick="location.href='/'">CREATE YOUR OWN SITE 🚀</button>
-    </div>
-
-    <div id="reg-screen" class="main-container animate__animated animate__fadeInUp">
-        <h2 style="color: var(--gold);">Build Your Portal</h2>
-        <p style="font-size: 0.8rem;">Professional Animated Wishing Site</p>
-        
-        <input type="text" id="reg-webname" class="input-box" placeholder="Website Name (e.g. Awais Cyber Eid)">
-        <input type="text" id="reg-name" class="input-box" placeholder="Your Full Name">
-        <input type="number" id="reg-phone" class="input-box" placeholder="WhatsApp (923xxxxxxxxx)">
-        <input type="text" id="reg-logo" class="input-box" placeholder="Logo Image URL (Optional)">
-
-        <button class="btn-heavy" onclick="createAndSave()">GENERATE LINK 🚀</button>
-    </div>
-
-    <div class="footer-watermark">
-        Powered by <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922">Awais Cyber Channel</a>
     </div>
 
     <script>
-        // Firebase Setup
+        // FIREBASE SETUP
         const firebaseConfig = {
             apiKey: "AIzaSyB5iJMndruSC7NSJwDh6QYwFwncA3kGBrk",
             authDomain: "awais-eid-mubarak.firebaseapp.com",
@@ -157,65 +177,67 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
+        const storage = firebase.storage();
 
         const params = new URLSearchParams(window.location.search);
         const wishId = params.get('id');
 
         if(wishId) {
             document.getElementById('reg-screen').classList.add('hidden');
-            document.getElementById('intro-screen').classList.remove('hidden');
-            fetchData(wishId);
+            document.getElementById('view-screen').classList.remove('hidden');
+            loadData(wishId);
         }
 
-        async function fetchData(id) {
-            const doc = await db.collection("wishes").doc(id).get();
-            if(doc.exists) {
-                const d = doc.data();
-                document.getElementById('who-sent-text').innerText = `${d.userName} sent you a virtual gift!`;
-                document.getElementById('user-site-name').innerText = d.webName;
-                document.getElementById('sender-display-name').innerText = `~ ${d.userName}`;
-                document.getElementById('user-wa-link').href = `https://wa.me/${d.phone}`;
-                if(d.logo) document.getElementById('user-logo').src = d.logo;
-            }
-        }
-
-        function openMagic() {
-            document.getElementById('intro-screen').classList.add('animate__zoomOut');
-            setTimeout(() => {
-                document.getElementById('intro-screen').classList.add('hidden');
-                document.getElementById('view-screen').classList.remove('hidden');
-            }, 500);
-
-            // Play Audio Logic
-            var iframe = document.getElementById('audio-engine');
-            iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
-            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-        }
-
-        async function createAndSave() {
+        async function handleCreate() {
             const webName = document.getElementById('reg-webname').value;
             const userName = document.getElementById('reg-name').value;
             const phone = document.getElementById('reg-phone').value;
-            const logo = document.getElementById('reg-logo').value;
+            const file = document.getElementById('reg-file').files[0];
+            let logoUrl = document.getElementById('reg-logo-url').value;
 
-            if(!webName || !userName || !phone) return alert("Please fill all fields!");
+            if(!webName || !userName || !phone) return alert("Fill all details!");
 
-            const res = await db.collection("wishes").add({
-                webName, userName, phone, logo,
-                time: firebase.firestore.FieldValue.serverTimestamp()
+            // Image Upload Logic
+            if(file) {
+                const storageRef = storage.ref(`logos/${Date.now()}_${file.name}`);
+                await storageRef.put(file);
+                logoUrl = await storageRef.getDownloadURL();
+            }
+
+            const doc = await db.collection("wishes").add({
+                webName, userName, phone, logo: logoUrl,
+                date: firebase.firestore.FieldValue.serverTimestamp()
             });
 
-            const link = window.location.href.split('?')[0] + "?id=" + res.id;
-
+            const finalLink = window.location.href.split('?')[0] + "?id=" + doc.id;
+            
             document.body.innerHTML = `
-                <div class="main-container">
-                    <h2 style="color:var(--gold)">Success! 🚀</h2>
-                    <p>Copy this permanent link:</p>
-                    <input type="text" value="${link}" readonly style="width:100%; padding:10px; background:#000; color:var(--gold); border:1px solid var(--gold); text-align:center; border-radius:10px;">
-                    <button class="btn-heavy" onclick="location.reload()">Create Another</button>
+                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; text-align:center; padding:20px;">
+                    <h1 class="gold-title">Heavy Portal Ready! 🚀</h1>
+                    <p>Share this lifetime link with friends:</p>
+                    <input type="text" value="${finalLink}" readonly style="background:#000; color:var(--gold); border:1px solid var(--gold); padding:15px; width:100%; max-width:400px; text-align:center; border-radius:10px;">
+                    <button class="btn-gold" style="max-width:400px;" onclick="location.reload()">Create Another</button>
                 </div>
-                <div class="footer-watermark">Powered by <a href="#">Awais Cyber Channel</a></div>
             `;
+        }
+
+        async function loadData(id) {
+            const doc = await db.collection("wishes").doc(id).get();
+            if(doc.exists) {
+                const data = doc.data();
+                document.getElementById('display-webname').innerText = data.webName;
+                document.getElementById('display-sender').innerText = data.userName;
+                document.getElementById('wa-link').href = `https://wa.me/${data.phone}`;
+                document.getElementById('user-logo').src = data.logo || 'https://cdn-icons-png.flaticon.com/512/2271/2271068.png';
+            }
+        }
+
+        function startExperience() {
+            // Unmute and Play Youtube Audio
+            var iframe = document.getElementById('player');
+            iframe.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+            iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+            window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
         }
     </script>
 </body>
