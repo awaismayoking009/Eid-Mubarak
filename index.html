@@ -3,173 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Islamic Eid Experience | Awais Cyber</title>
+    <title>Premium Eid Portal | Powered by Awais Cyber</title>
     
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
     
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Nastaliq+Urdu&family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Nastaliq+Urdu&family=Plus+Jakarta+Sans:wght@300;400;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
     <style>
         :root {
             --gold: #D4AF37;
-            --deep-green: #012419;
-            --soft-green: #023626;
-            --glass: rgba(255, 255, 255, 0.05);
+            --emerald: #012419;
+            --light-emerald: #023626;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.07);
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--emerald); color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
 
-        body {
-            margin: 0; padding: 0;
-            background-color: var(--deep-green);
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
+        /* Background Graphics */
+        .bg-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, var(--light-emerald), var(--emerald)); }
+        .bg-wrap::after { content: ""; position: absolute; inset: 0; background: url('https://www.transparenttextures.com/patterns/islamic-art.png'); opacity: 0.1; }
+
+        /* Header Branding */
+        header { 
+            padding: 20px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.3); 
+            background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100;
         }
+        .user-brand { font-size: 1.2rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
 
-        /* 3D Background Overlay */
-        .bg-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, var(--soft-green) 0%, var(--deep-green) 100%);
-            z-index: -1;
-        }
-
-        /* Clean Glass Card */
-        .glass-card {
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 24px;
-            padding: 25px;
-            margin: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-        }
-
-        /* Mobile Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            text-align: center; padding: 20px;
-        }
-
-        .arabic-text { font-family: 'Amiri', serif; font-size: 3.5rem; color: var(--gold); margin: 10px 0; }
-        .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.3rem; line-height: 2.5; margin: 20px 0; }
-
-        /* Smooth Floating Animation */
-        .floating { animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-
-        .btn-smart {
-            background: linear-gradient(135deg, #D4AF37 0%, #F2D479 100%);
-            color: #012419;
-            border: none; padding: 18px 35px;
-            border-radius: 16px; font-weight: 800;
-            font-size: 1.1rem; width: 90%; max-width: 300px;
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
-            cursor: pointer; transition: 0.3s;
-        }
-
-        /* Information Sections */
-        .info-section { padding: 40px 20px; opacity: 0; transform: translateY(30px); transition: 0.8s; }
-        .info-section.visible { opacity: 1; transform: translateY(0); }
-
-        .section-title { color: var(--gold); font-size: 1.5rem; margin-bottom: 15px; display: block; text-transform: uppercase; letter-spacing: 2px; }
-
-        /* Image Styling */
-        .img-premium { width: 100%; border-radius: 20px; border: 1px solid var(--gold); margin-bottom: 15px; }
-
-        input {
-            width: 100%; padding: 15px; background: rgba(0,0,0,0.2);
-            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 12px;
-            color: white; margin-bottom: 15px; outline: none;
-        }
-
-        .footer { padding: 50px 20px; text-align: center; background: rgba(0,0,0,0.3); border-top: 1px solid var(--gold); }
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+        .logo-box { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--gold); padding: 5px; margin-bottom: 15px; box-shadow: 0 0 25px var(--gold); overflow: hidden; }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
         
+        .arabic-main { font-family: 'Amiri', serif; font-size: 4rem; color: var(--gold); margin: 10px 0; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+        .urdu-main { font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.5rem; line-height: 2.8; margin-bottom: 30px; }
+
+        /* Heavy Sections */
+        .content-block { padding: 60px 20px; max-width: 600px; margin: 0 auto; opacity: 0; transform: translateY(40px); transition: 1s ease-out; }
+        .content-block.active { opacity: 1; transform: translateY(0); }
+
+        .glass-panel { background: var(--glass); backdrop-filter: blur(15px); border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.2); padding: 30px; text-align: center; }
+        .section-tag { color: var(--gold); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; display: block; margin-bottom: 15px; }
+        
+        .premium-img { width: 100%; border-radius: 20px; margin-bottom: 20px; border: 1px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        /* Action Buttons */
+        .btn-gold { 
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728); color: #000; border: none; 
+            padding: 20px 40px; border-radius: 50px; font-weight: 800; font-size: 1.1rem; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: 0.3s; width: 100%;
+        }
+        .btn-gold:active { transform: scale(0.95); }
+
+        /* Footer */
+        footer { padding: 60px 20px; background: #000; text-align: center; border-top: 2px solid var(--gold); }
+        .footer-logo { font-size: 1.5rem; color: var(--gold); font-weight: 800; margin-bottom: 10px; }
+
+        /* Hidden Utility */
         .hidden { display: none; }
-        #audio-wrap { position: fixed; top: -500px; }
+        #audio-player { position: fixed; top: -1000px; }
     </style>
 </head>
 <body>
 
-<div class="bg-overlay"></div>
+<div class="bg-wrap"></div>
 
-<div id="audio-wrap">
-    <iframe id="naat-player" src="https://www.youtube.com/embed/SoERyPzSD3w?enablejsapi=1&mute=1" allow="autoplay"></iframe>
+<div id="audio-player">
+    <iframe id="naat-frame" src="https://www.youtube.com/embed/SoERyPzSD3w?enablejsapi=1&mute=1" allow="autoplay"></iframe>
 </div>
 
-<div id="creator-screen">
+<div id="reg-screen">
     <div class="hero">
-        <h2 class="animate__animated animate__fadeIn">Eid Portal Designer</h2>
-        <p style="color: #ccc;">Create a professional 12-section Islamic site</p>
-        <div class="glass-card" style="width: 100%; max-width: 400px;">
-            <input type="text" id="reg-webname" placeholder="Website Name">
-            <input type="text" id="reg-username" placeholder="Your Full Name">
-            <input type="number" id="reg-phone" placeholder="WhatsApp Number">
-            <button class="btn-smart" onclick="createNewPortal()">GENERATE PORTAL 🚀</button>
+        <h2 class="animate__animated animate__fadeInDown">Build Grand Portal</h2>
+        <div class="glass-panel" style="width: 90%;">
+            <input type="text" id="reg-site" placeholder="Website Branding Name" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:none; outline:none;">
+            <input type="text" id="reg-name" placeholder="Your Full Name" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:none; outline:none;">
+            <input type="number" id="reg-phone" placeholder="WhatsApp (923xxxxxxxxx)" style="width:100%; padding:15px; margin:10px 0; border-radius:10px; border:none; outline:none;">
+            <button class="btn-gold" onclick="generatePortal()">CREATE PORTAL 🚀</button>
         </div>
     </div>
 </div>
 
-<div id="portal-screen" class="hidden">
+<div id="view-screen" class="hidden">
+    <header>
+        <div class="user-brand" id="brand-header">AWais Cyber Portal</div>
+    </header>
+
     <section class="hero">
-        <img src="https://cdn-icons-png.flaticon.com/512/2271/2271068.png" width="80" class="floating">
-        <div class="arabic-text">عيد مبارك</div>
-        <h1 id="user-title" style="margin:0; font-size: 2rem;"></h1>
-        <p style="color: var(--gold);">Special Presentation</p>
-        <div class="urdu-text">آپ کو اور آپ کے اہل خانہ کو عید الاضحٰی کی خوشیاں مبارک ہوں</div>
-        <p>Created by: <strong id="user-name-display"></strong></p>
-        <button class="btn-smart" onclick="playAndScroll()">OPEN EID GIFT 🎁</button>
+        <div class="logo-box animate__animated animate__zoomIn">
+            <img id="user-logo" src="https://cdn-icons-png.flaticon.com/512/2271/2271068.png">
+        </div>
+        <div class="arabic-main animate__animated animate__fadeInUp">عيد مبارك</div>
+        <h1 id="welcome-name" style="font-size: 2.2rem; color: var(--gold);"></h1>
+        <div class="urdu-main">آپ کو اور آپ کے تمام پیاروں کو عید کی خوشیاں مبارک ہوں</div>
+        <button class="btn-gold" style="width: auto;" onclick="unlockGift()">OPEN GIFT 🎁</button>
     </section>
 
-    <section class="info-section glass-card">
-        <span class="section-title">Eid ki Fazilat</span>
-        <img src="https://images.unsplash.com/photo-1590076215667-875d4ef2d978?auto=format&fit=crop&w=600" class="img-premium">
-        <p>Eid-ul-Adha Hazrat Ibrahim (A.S) ki qurbani ki yaad dilaati hai. Ye din Allah ki raah mein sab kuch qurban karne ka sabaq deta hai.</p>
-    </section>
-
-    <section class="info-section glass-card">
-        <span class="section-title">Special Dua</span>
-        <div class="arabic-text" style="font-size: 1.8rem;">اللهم تقبل منا ومنكم</div>
-        <p class="urdu-text" style="font-size: 1rem;">Ya Allah is Eid par hamari qurbani qabool farma aur puri Ummat-e-Muslimah par apna karam farma.</p>
-    </section>
-
-    <section class="info-section glass-card">
-        <span class="section-title">Sunnah of Eid</span>
-        <ul style="text-align: left; line-height: 2;">
-            <li>Ghusl kerna aur ache kapde pehnna.</li>
-            <li>Namaz-e-Eid ke liye paidal jana.</li>
-            <li>Takbeerat-e-Tashreeq buland parhna.</li>
-            <li>Qurbani ke gosht se iftar kerna.</li>
-        </ul>
-    </section>
-
-    <section class="info-section">
-        <span class="section-title">Islamic Gallery</span>
-        <img src="https://images.unsplash.com/photo-1564121211835-e88c852648ab?auto=format&fit=crop&w=600" class="img-premium">
-        <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=600" class="img-premium">
-    </section>
-
-    <section class="info-section" style="text-align:center;">
-        <h3 style="color:var(--gold)">Bhai ko Mubarak Bad Dein</h3>
-        <a id="wa-link" href="#" class="btn-smart" style="text-decoration:none; display:inline-block;">WHATSAPP SENDER</a>
-    </section>
-
-    <div class="footer">
-        <p style="font-size: 0.8rem; opacity: 0.6;">© 2026 Professional Eid Portal</p>
-        <h2 style="color: var(--gold); margin: 5px 0;">AWAIS CYBER CHANNEL</h2>
-        <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922" style="color: white; text-decoration: none; font-size: 0.9rem;">Join for Daily Tech & Coding</a>
-        <br><br>
-        <button class="btn-smart" style="font-size: 0.8rem; padding: 10px;" onclick="location.href='/'">BUILD YOUR OWN SITE</button>
+    <div class="content-block">
+        <div class="glass-panel">
+            <span class="section-tag">Dua-e-Eid</span>
+            <p style="font-style: italic; line-height: 1.8;">"Allah Pak is Mubarak din ke sadqe aapki tamam pareshaniyan door farmaye aur aapki har jaiz dua qabool farmaye."</p>
+            <div class="arabic-main" style="font-size: 1.5rem; margin-top: 20px;">آمین یا رب العالمین</div>
+        </div>
     </div>
+
+    <div class="content-block">
+        <span class="section-tag" style="text-align: center;">Islamic Library Gallery</span>
+        <img src="https://images.unsplash.com/photo-1590076215667-875d4ef2d978?q=80&w=1000" class="premium-img">
+        <div class="glass-panel">
+            <p><strong>Fazeelat:</strong> Eid-ul-Adha Ibaadat aur Qurbani ka din hai. Ye din humein sabar aur shukar ka sabaq deta hai.</p>
+        </div>
+    </div>
+
+    <div class="content-block">
+        <img src="https://images.unsplash.com/photo-1564121211835-e88c852648ab?q=80&w=1000" class="premium-img">
+        <div class="glass-panel">
+            <span class="section-tag">Sunnah of the Prophet ﷺ</span>
+            <ul style="text-align: left; list-style: none;">
+                <li>✨ Namaz se pehle Ghusl karna.</li>
+                <li>✨ Ache aur pakiza kapde pehnna.</li>
+                <li>✨ Eid-gah paidal jana.</li>
+                <li>✨ Raste mein Takbeeraat parhna.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-block" style="text-align: center;">
+        <h2 style="color:var(--gold); margin-bottom: 20px;">Shukriya Ada Karein</h2>
+        <a id="wa-action" href="#" class="btn-gold" style="text-decoration: none; display: inline-block;">SAY EID MUBARAK ON WHATSAPP</a>
+    </div>
+
+    <footer>
+        <div class="footer-logo">AWAIS CYBER CHANNEL</div>
+        <p style="opacity: 0.6; font-size: 0.8rem; margin-bottom: 20px;">Expert coding and tech solutions.</p>
+        <a href="https://whatsapp.com/channel/0029VbBzlMlIt5rzSeMBE922" style="color: var(--gold); text-decoration: none; border: 1px solid var(--gold); padding: 10px 20px; border-radius: 50px;">JOIN CHANNEL</a>
+        <br><br>
+        <button class="btn-gold" style="font-size: 0.8rem; padding: 10px;" onclick="location.href='/'">CREATE YOUR OWN SITE</button>
+    </footer>
 </div>
 
 <script>
-    // FIREBASE CONFIG
+    // Firebase Setup
     const firebaseConfig = {
         apiKey: "AIzaSyB5iJMndruSC7NSJwDh6QYwFwncA3kGBrk",
         authDomain: "awais-eid-mubarak.firebaseapp.com",
@@ -181,66 +160,70 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const pid = urlParams.get('id');
+    const qParams = new URLSearchParams(window.location.search);
+    const wishId = qParams.get('id');
 
-    if(pid) {
-        document.getElementById('creator-screen').classList.add('hidden');
-        document.getElementById('portal-screen').classList.remove('hidden');
-        loadPortalData(pid);
+    // Routing Logic
+    if(wishId) {
+        document.getElementById('reg-screen').classList.add('hidden');
+        document.getElementById('view-screen').classList.remove('hidden');
+        fetchUserPortal(wishId);
     }
 
-    async function createNewPortal() {
-        const wName = document.getElementById('reg-webname').value;
-        const uName = document.getElementById('reg-username').value;
+    async function generatePortal() {
+        const sName = document.getElementById('reg-site').value;
+        const uName = document.getElementById('reg-name').value;
         const phone = document.getElementById('reg-phone').value;
 
-        if(!wName || !uName || !phone) return alert("Bhai sab details bharo!");
+        if(!sName || !uName || !phone) return alert("Pura data likhein!");
 
         const doc = await db.collection("wishes").add({
-            wName, uName, phone,
-            at: firebase.firestore.FieldValue.serverTimestamp()
+            sName, uName, phone,
+            ts: firebase.firestore.FieldValue.serverTimestamp()
         });
 
         const link = window.location.href.split('?')[0] + "?id=" + doc.id;
         document.body.innerHTML = `
             <div class="hero">
-                <h2 style="color:var(--gold)">SUCCESS! 🚀</h2>
-                <p>Apka heavy portal live hai:</p>
-                <input type="text" value="${link}" readonly style="text-align:center; width:90%; color:var(--gold);">
-                <button class="btn-smart" onclick="location.reload()">Create New</button>
+                <h1 style="color:var(--gold)">BINGO! 🚀</h1>
+                <p>Link copy karke share karein:</p>
+                <input type="text" value="${link}" readonly style="width:90%; padding:15px; text-align:center; background:#000; color:var(--gold); border:1px solid var(--gold); border-radius:15px; margin:20px 0;">
+                <button class="btn-gold" onclick="location.reload()">CREATE AGAIN</button>
             </div>
         `;
     }
 
-    async function loadPortalData(id) {
-        const doc = await db.collection("wishes").doc(id).get();
-        if(doc.exists) {
-            const d = doc.data();
-            document.getElementById('user-title').innerText = d.wName;
-            document.getElementById('user-name-display').innerText = d.uName;
-            document.getElementById('wa-link').href = `https://wa.me/${d.phone}?text=Eid%20Mubarak%20Bhai`;
+    async function fetchUserPortal(id) {
+        const res = await db.collection("wishes").doc(id).get();
+        if(res.exists) {
+            const data = res.data();
+            // Yahan name aur branding show hogi
+            document.getElementById('brand-header').innerText = data.sName;
+            document.getElementById('welcome-name').innerText = data.uName;
+            document.getElementById('wa-action').href = `https://wa.me/${data.phone}?text=Eid%20Mubarak%20Bhai%20${data.uName}`;
+        } else {
+            alert("Portal Not Found!");
         }
     }
 
-    function playAndScroll() {
-        // Play Naat
-        var p = document.getElementById('naat-player');
-        p.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
-        p.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    function unlockGift() {
+        // Audio Play
+        var f = document.getElementById('naat-frame');
+        f.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+        f.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
         
-        // Scroll Logic
-        window.scrollBy(0, window.innerHeight);
+        // Initial Scroll
+        window.scrollBy(0, 500);
     }
 
-    // Scroll Animation Observer
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if(entry.isIntersecting) entry.target.classList.add('visible');
+    // Scroll Observer for Heavy Feel
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if(e.isIntersecting) e.target.classList.add('active');
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.2 });
 
-    document.querySelectorAll('.info-section').forEach(section => observer.observe(section));
+    document.querySelectorAll('.content-block').forEach(b => obs.observe(b));
 </script>
 </body>
 </html>
